@@ -161,7 +161,7 @@ at http://localhost:8869/v1.
 
 | I want to...                  | Do this                                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
-| Add or rename a model         | Settings page → Model routing → add a row (or edit `models` in `~/.cli-wrapper/config.json`) |
+| Add or rename a model         | Settings page → Model routing → Add model (or edit `models` in `~/.cli-wrapper/config.json`) |
 | Change / disable the API key  | Settings page → API key (blank = no auth on the API)                                         |
 | Change the API port           | Settings page → API port, then restart `cli-wrapper`                                         |
 | Change the settings page port | `SETTINGS_PORT=9000 cli-wrapper`                                                             |

@@ -7,320 +7,294 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #f6f7f9;
+        --bg: #fafafa;
         --card: #ffffff;
-        --border: #e2e5ea;
-        --text: #1a1d23;
-        --text-dim: #6b7280;
-        --text-faint: #9aa1ac;
-        --accent: #3457d5;
-        --accent-hover: #2743ad;
-        --danger: #b91c1c;
-        --danger-bg: #fdecec;
-        --success-text: #157a3d;
-        --success-bg: #e6f7ec;
-        --warn-text: #8a6300;
-        --warn-bg: #fff6df;
-        --warn-border: #f0d98c;
+        --border: #e4e4e7;
+        --text: #18181b;
+        --text-dim: #5f5f69;
+        --text-faint: #6d6d78;
+        --accent: #2563eb;
+        --on-accent: #ffffff;
+        --danger: #c02626;
+        --danger-bg: #fdeeee;
+        --success-text: #15753a;
+        --success-bg: #e8f7ee;
+        --warn-text: #8a5a00;
+        --warn-bg: #fdf4dc;
         --input-bg: #ffffff;
-        --code-bg: #f1f2f5;
-        --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+        --subtle: #f4f4f5;
+        --switch-off: #a1a1aa;
+        --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.03);
+        --shadow-lg: 0 12px 40px rgba(24, 24, 27, 0.16);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #14161a;
-          --card: #1c1f26;
-          --border: #2c313b;
-          --text: #e7e9ee;
-          --text-dim: #9aa1ac;
-          --text-faint: #6b7280;
-          --accent: #6c8bff;
-          --accent-hover: #8aa2ff;
-          --danger: #f57171;
-          --danger-bg: #3a1e1e;
-          --success-text: #59d68a;
-          --success-bg: #163826;
-          --warn-text: #e0b74e;
-          --warn-bg: #3a3016;
-          --warn-border: #5a4a1e;
-          --input-bg: #12141a;
-          --code-bg: #12141a;
+          --bg: #0b0b0d;
+          --card: #141417;
+          --border: #29292e;
+          --text: #f4f4f5;
+          --text-dim: #a1a1aa;
+          --text-faint: #8f8f99;
+          --accent: #6ea0ff;
+          --on-accent: #0b0b0d;
+          --danger: #f87171;
+          --danger-bg: #351a1c;
+          --success-text: #5fd38d;
+          --success-bg: #13301f;
+          --warn-text: #e5b750;
+          --warn-bg: #33280f;
+          --input-bg: #0e0e11;
+          --subtle: #1d1d21;
+          --switch-off: #52525b;
           --shadow: none;
+          --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
         }
       }
       * {
         box-sizing: border-box;
       }
+      [hidden] {
+        display: none !important;
+      }
       body {
         font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-          Arial, sans-serif;
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 0.875rem;
+        line-height: 1.5;
         background: var(--bg);
         color: var(--text);
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 2rem 1.25rem 4rem;
-        line-height: 1.45;
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        -webkit-font-smoothing: antialiased;
       }
       h1 {
         font-size: 1.5rem;
-        margin: 0 0 0.25rem;
-      }
-      h2 {
-        font-size: 1.05rem;
+        font-weight: 650;
+        letter-spacing: -0.022em;
+        line-height: 1.25;
         margin: 0;
       }
+      h2,
       h3 {
         font-size: 0.95rem;
-        margin: 0 0 0.6rem;
-      }
-      .subtitle {
-        color: var(--text-dim);
-        font-size: 0.9rem;
-        margin: 0 0 1.25rem;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.25rem;
-        margin-bottom: 1.75rem;
-        box-shadow: var(--shadow);
-      }
-      .card-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
-      }
-      .card-header p {
-        margin: 0.2rem 0 0;
-        color: var(--text-dim);
-        font-size: 0.82rem;
-      }
-      details.card > summary {
-        cursor: pointer;
-        list-style: none;
-      }
-      details.card > summary::-webkit-details-marker {
-        display: none;
-      }
-      details.card:not([open]) > summary.card-header {
-        margin-bottom: 0;
-      }
-      details.card .chevron {
-        color: var(--text-faint);
-        font-size: 0.85rem;
-        transition: transform 0.15s ease;
-        flex-shrink: 0;
-      }
-      details.card[open] .chevron {
-        transform: rotate(90deg);
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.87rem;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 0.55rem 0.5rem;
-        border-bottom: 1px solid var(--border);
-      }
-      th {
-        color: var(--text-dim);
         font-weight: 600;
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
-      }
-      tbody tr:hover {
-        background: color-mix(in srgb, var(--accent) 5%, transparent);
-      }
-      .table-wrap {
-        overflow-x: auto;
+        letter-spacing: -0.008em;
+        margin: 0;
       }
       code,
       .mono {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.85em;
+        font-size: 0.92em;
       }
-      form.grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.85rem;
+
+      /* Navigation */
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 1.5rem 0.85rem;
+        border-right: 1px solid var(--border);
       }
-      form.grid label {
+      .brand {
         display: flex;
-        flex-direction: column;
-        font-size: 0.82rem;
-        gap: 0.3rem;
-        color: var(--text-dim);
-      }
-      #replacements,
-      #replacement-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-      #replacements {
-        font-size: 0.82rem;
-        color: var(--text-dim);
-      }
-      #add-replacement-btn {
-        align-self: flex-start;
-      }
-      form.grid #replacements .hint,
-      form.grid label .hint {
-        font-size: 0.75rem;
-        color: var(--text-faint);
-        font-weight: 400;
-      }
-      form.grid .full {
-        grid-column: 1 / -1;
-      }
-      form.grid .row {
-        display: flex;
-        gap: 0.5rem;
-        align-items: stretch;
-      }
-      input,
-      select,
-      textarea {
-        padding: 0.5rem 0.6rem;
-        font-size: 0.88rem;
-        border: 1px solid var(--border);
-        border-radius: 7px;
-        background: var(--input-bg);
-        color: var(--text);
-        width: 100%;
-        font-family: inherit;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
-        outline-offset: 1px;
-        border-color: var(--accent);
-      }
-      input[type="checkbox"] {
-        width: auto;
-      }
-      label.checkbox-row {
-        flex-direction: row !important;
         align-items: center;
-        gap: 0.5rem !important;
+        gap: 0.6rem;
+        padding: 0 0.6rem 1.5rem;
+        font-weight: 650;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
       }
-      button {
-        cursor: pointer;
-        padding: 0.5rem 0.9rem;
-        font-size: 0.85rem;
-        border-radius: 7px;
-        border: 1px solid var(--border);
-        background: var(--card);
+      .brand svg {
+        width: 26px;
+        height: 26px;
+        padding: 5px;
+        border-radius: 8px;
+        background: var(--text);
+        color: var(--bg);
+      }
+      svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.5rem 0.6rem;
+        border-radius: 8px;
+        color: var(--text-dim);
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.12s, color 0.12s;
+      }
+      nav a svg {
+        width: 17px;
+        height: 17px;
+      }
+      nav a:hover {
         color: var(--text);
-        font-family: inherit;
+        background: var(--subtle);
+      }
+      nav a[aria-current] {
+        color: var(--text);
+        background: color-mix(in srgb, var(--text) 8%, transparent);
+      }
+      nav .count {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-faint);
+      }
+
+      /* Views */
+      main {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem 4rem;
+      }
+      .view-header,
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+      }
+      .view-header {
+        margin-bottom: 1.5rem;
+      }
+      .card-header {
+        margin-bottom: 1rem;
+      }
+      .view-header > div:first-child,
+      .card-header > div:first-child {
+        flex: 1 1 260px;
+      }
+      .view-header p,
+      .card-header p {
+        margin: 0.3rem 0 0;
+        color: var(--text-dim);
+      }
+      .card-header p {
+        font-size: 0.82rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.4rem;
+        margin-bottom: 1.25rem;
+        box-shadow: var(--shadow);
+      }
+
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .card > .table-wrap:first-child {
+        margin-top: -0.5rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem 0.6rem;
+        border-bottom: 1px solid var(--border);
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 0;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+      th {
+        color: var(--text-faint);
+        font-weight: 500;
+        font-size: 0.78rem;
+        padding-block: 0.5rem;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+        padding-bottom: 0.1rem;
+      }
+      td {
+        font-variant-numeric: tabular-nums;
+      }
+      td div.mono {
+        font-weight: 500;
+      }
+      .nowrap {
         white-space: nowrap;
       }
-      button:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+      @media (min-width: 601px) {
+        .cli-model {
+          white-space: nowrap;
+        }
       }
-      button.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      button.primary:hover {
-        background: var(--accent-hover);
-        border-color: var(--accent-hover);
-        color: #fff;
-      }
-      /* .edit/.danger carry their color at rest, not just on hover — an edit or
-     delete action should read as such at a glance in the table, not only
-     once you're already hovering it. Hover then commits to a solid fill,
-     same "outline -> filled" pattern button.primary already uses. */
-      button.edit {
-        border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-        color: var(--accent);
-      }
-      button.edit:hover {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      button.danger {
-        border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
-        color: var(--danger);
-      }
-      button.danger:hover {
-        background: var(--danger);
-        border-color: var(--danger);
-        color: #fff;
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
-      }
-      button:disabled:hover {
-        border-color: var(--border);
-        color: var(--text);
-        background: var(--card);
-      }
-      .actions {
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-      }
-      .row-actions {
-        display: flex;
-        gap: 0.4rem;
-      }
-      .row-actions button {
-        padding: 0.3rem 0.6rem;
-        font-size: 0.78rem;
-      }
-      #status,
-      #settings-status {
-        min-height: 1.1rem;
-        font-size: 0.82rem;
-        color: var(--danger);
-        margin: 0 0 0.75rem;
-      }
-      .status-ok {
-        color: var(--success-text) !important;
-      }
-      .log-controls {
-        display: flex;
-        align-items: center;
-        gap: 0.9rem;
-        font-size: 0.82rem;
+      .sub {
         color: var(--text-dim);
-        flex-wrap: wrap;
+        font-size: 0.8rem;
+        margin-top: 0.15rem;
       }
-      .log-controls label {
+      .tags {
         display: flex;
-        align-items: center;
-        gap: 0.35rem;
+        flex-wrap: wrap;
+        gap: 0.3rem;
       }
-      td.error-cell {
-        max-width: 280px;
+      .tag {
+        padding: 0.12rem 0.5rem;
+        border-radius: 6px;
+        background: var(--subtle);
+        color: var(--text-dim);
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .error-line {
+        width: 0;
+        min-width: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         color: var(--danger);
         cursor: help;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
+        margin-top: 0.15rem;
       }
       .badge {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
         padding: 0.15rem 0.55rem;
         border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 600;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+      .badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
       }
       .badge-success {
         background: var(--success-bg);
@@ -334,59 +308,62 @@
         background: var(--warn-bg);
         color: var(--warn-text);
       }
-      #logs-empty {
-        font-size: 0.85rem;
-        color: var(--text-faint);
-        padding: 0.5rem 0;
+      .empty {
+        color: var(--text-dim);
+        text-align: center;
+        margin: 0;
+        padding: 1.75rem 1rem;
+        border-radius: 10px;
+        background: var(--subtle);
       }
       .notes {
-        font-size: 0.78rem;
-        color: var(--text-faint);
-        margin: -0.4rem 0 0.9rem;
-      }
-      dialog#log-dialog {
-        width: 90%;
-        max-width: 720px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.25rem;
-        background: var(--card);
-        color: var(--text);
-      }
-      dialog#log-dialog::backdrop {
-        background: rgba(0, 0, 0, 0.45);
-      }
-      dialog#log-dialog h3 {
-        margin-top: 0;
-      }
-      dialog#log-dialog h4 {
-        margin: 0.9rem 0 0.3rem;
         font-size: 0.8rem;
         color: var(--text-dim);
+        margin: 0 0 0.9rem;
       }
-      dialog#log-dialog pre {
-        white-space: pre-wrap;
-        word-break: break-word;
-        max-height: 240px;
-        overflow: auto;
-        background: var(--code-bg);
-        padding: 0.6rem;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        margin: 0;
-      }
-      #log-dialog-meta {
-        font-size: 0.8rem;
-        color: var(--text-dim);
-        margin-bottom: 0.5rem;
-      }
-      #log-dialog-error-block {
+      .notes:empty {
         display: none;
       }
-      #log-dialog-error-block pre {
-        background: var(--danger-bg);
-        color: var(--danger);
+
+      /* Forms */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem 1rem;
       }
+      .grid .full {
+        grid-column: 1 / -1;
+      }
+      .grid label,
+      #replacements,
+      #replacement-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .grid label,
+      #replacements {
+        font-weight: 500;
+      }
+      /* Keeps side-by-side inputs level when only one label has a hint. */
+      .grid label > input,
+      .grid label > select {
+        margin-top: auto;
+      }
+      .hint {
+        display: block;
+        margin-top: 0.1rem;
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--text-faint);
+      }
+      .hint:empty {
+        display: none;
+      }
+      #add-replacement-btn {
+        align-self: flex-start;
+      }
+      .row,
       .copy-row {
         display: flex;
         gap: 0.5rem;
@@ -394,135 +371,470 @@
       .copy-row input {
         flex: 1;
       }
-      .copy-row button {
-        flex-shrink: 0;
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 2.4rem;
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+        font-weight: 400;
+        color: var(--text);
+        background: var(--input-bg);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        transition: border-color 0.12s, box-shadow 0.12s;
       }
-      footer {
-        text-align: center;
-        font-size: 0.75rem;
+      input.mono,
+      textarea.mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+      }
+      textarea {
+        resize: vertical;
+      }
+      input[readonly] {
+        background: var(--subtle);
+      }
+      ::placeholder {
         color: var(--text-faint);
-        margin-top: 2.5rem;
+        opacity: 1;
+      }
+      input:hover,
+      select:hover,
+      textarea:hover {
+        border-color: color-mix(in srgb, var(--text) 25%, var(--border));
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid transparent;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+
+      /* Every checkbox on this page is an on/off setting, drawn as a switch. */
+      input[type="checkbox"] {
+        appearance: none;
+        position: relative;
+        flex-shrink: 0;
+        width: 34px;
+        height: 20px;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 999px;
+        background: var(--switch-off);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      input[type="checkbox"]::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ffffff;
+        transition: transform 0.15s;
+      }
+      input[type="checkbox"]:checked {
+        background: var(--accent);
+      }
+      input[type="checkbox"]:checked::after {
+        transform: translateX(14px);
+      }
+      input[type="checkbox"]:focus-visible,
+      button:focus-visible,
+      nav a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+      .grid label.checkbox-row {
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+        cursor: pointer;
+      }
+      .grid label.checkbox-row > input {
+        margin-top: 0.1rem;
+      }
+
+      /* Buttons */
+      button {
+        cursor: pointer;
+        min-height: 2.4rem;
+        padding: 0.45rem 0.9rem;
+        font: inherit;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        transition: background 0.12s, border-color 0.12s, color 0.12s;
+      }
+      button:hover {
+        background: var(--subtle);
+      }
+      button.primary {
+        background: var(--text);
+        border-color: var(--text);
+        color: var(--bg);
+      }
+      button.primary:hover {
+        background: color-mix(in srgb, var(--text) 85%, var(--bg));
+      }
+      /* .danger carries its color at rest, not just on hover, so a delete
+         reads as one at a glance. Hover then commits to a solid fill. */
+      button.danger {
+        color: var(--danger);
+      }
+      button.danger:hover {
+        background: var(--danger);
+        border-color: var(--danger);
+        color: var(--on-accent);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .actions,
+      .log-controls,
+      .log-controls label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .log-controls {
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--text-dim);
+      }
+      .log-controls label {
+        cursor: pointer;
+        margin-right: 0.4rem;
+      }
+      .row-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.4rem;
+      }
+      .row-actions button,
+      .log-controls button {
+        min-height: 2rem;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.8rem;
+      }
+      .save-bar {
+        position: sticky;
+        bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 1rem;
+        padding: 0.7rem 0.7rem 0.7rem 1.4rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--card) 85%, transparent);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-lg);
+      }
+      #status,
+      #settings-status {
+        flex: 1;
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--danger);
+      }
+      #settings-status.status-ok {
+        color: var(--success-text);
+      }
+      #settings-status.status-note {
+        color: var(--text-dim);
+      }
+
+      /* Side panels */
+      dialog {
+        width: min(560px, 100%);
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0 0 0 auto;
+        padding: 1.5rem;
+        border: none;
+        border-left: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        box-shadow: var(--shadow-lg);
+      }
+      dialog[open] {
+        animation: slide-in 0.2s ease-out;
+      }
+      dialog::backdrop {
+        background: rgba(9, 9, 11, 0.45);
+        backdrop-filter: blur(2px);
+      }
+      @keyframes slide-in {
+        from {
+          transform: translateX(32px);
+          opacity: 0;
+        }
+      }
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .panel-header h2 {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+      }
+      #log-dialog h3 {
+        margin: 1.25rem 0 0.45rem;
+        font-size: 0.82rem;
+        color: var(--text-dim);
+      }
+      #log-dialog pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 38vh;
+        overflow: auto;
+        margin: 0;
+        padding: 0.85rem;
+        border-radius: 10px;
+        background: var(--subtle);
+        font-size: 0.8rem;
+      }
+      #log-dialog-meta {
+        font-size: 0.82rem;
+        color: var(--text-dim);
+      }
+      #log-dialog-error-block {
+        display: none;
+      }
+      #log-dialog #log-dialog-error {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+      #toast {
+        position: fixed;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100vw - 2rem);
+        padding: 0.65rem 1rem;
+        border-radius: 10px;
+        background: var(--text);
+        color: var(--bg);
+        box-shadow: var(--shadow-lg);
+      }
+
+      @media (max-width: 860px) {
+        body {
+          display: block;
+        }
+        .sidebar {
+          z-index: 1;
+          height: auto;
+          padding: 0.5rem 1rem;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          background: color-mix(in srgb, var(--bg) 88%, transparent);
+          backdrop-filter: blur(12px);
+        }
+        .brand {
+          display: none;
+        }
+        nav {
+          flex-direction: row;
+          overflow-x: auto;
+        }
+        nav .count {
+          margin-left: 0;
+        }
+        main {
+          padding: 1.75rem 1.25rem 3rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .sidebar {
+          padding-inline: 0.5rem;
+        }
+        nav a svg {
+          display: none;
+        }
+        nav a {
+          gap: 0.35rem;
+        }
+        main {
+          padding: 1.25rem 0.75rem 2rem;
+        }
+        .card {
+          padding: 1rem;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .row,
+        .copy-row {
+          flex-wrap: wrap;
+        }
+        .copy-row input {
+          flex: 1 1 100%;
+        }
+        .wide-only {
+          display: none;
+        }
+        th,
+        td {
+          padding-inline: 0.3rem;
+        }
+        td .mono {
+          overflow-wrap: break-word;
+        }
+        .tag {
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        /* Each model becomes a stacked block: name and buttons, then the rest. */
+        #view-models table,
+        #rows {
+          display: block;
+        }
+        #view-models thead {
+          display: none;
+        }
+        #rows tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 0.5rem 0.75rem;
+          padding: 0.9rem 0;
+          border-bottom: 1px solid var(--border);
+        }
+        #rows tr:last-child {
+          border-bottom: none;
+        }
+        #rows td {
+          padding: 0;
+          border: none;
+        }
+        #rows td:nth-child(2),
+        #rows td:nth-child(3) {
+          grid-column: 1 / -1;
+        }
+        #rows td:last-child {
+          grid-area: 1 / 2;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <h1>cli-wrapper settings</h1>
-    <p class="subtitle">
-      Model routing, server configuration, and recent activity.
-    </p>
+    <aside class="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M13 17h6" /></svg>
+        cli-wrapper
+      </div>
+      <nav aria-label="Settings">
+        <a href="#server" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="3" /><circle cx="8" cy="17" r="3" /></svg>
+          Server
+        </a>
+        <a href="#models">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="19" cy="18" r="2" /><path d="M7 12h3c4 0 3-6 7-6M10 12c4 0 3 6 7 6" /></svg>
+          Model routing <span class="count" id="model-count"></span>
+        </a>
+        <a href="#processes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" /></svg>
+          Processes <span class="count" id="process-count"></span>
+        </a>
+        <a href="#activity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg>
+          Activity
+        </a>
+      </nav>
+    </aside>
 
-    <div class="card">
-      <div class="card-header">
+    <main>
+    <section id="view-server">
+      <header class="view-header">
         <div>
-          <h2>Server settings</h2>
+          <h1>Server settings</h1>
           <p>
-            Applies immediately on the next API request — except
-            <strong>API port</strong>, which needs a restart. This settings page
-            itself listens on a separate port (env <code>SETTINGS_PORT</code>,
-            not editable here).
+            Changes apply from the next API request, except the API port. This
+            page's own port is set with the <code>SETTINGS_PORT</code>
+            environment variable.
           </p>
         </div>
-      </div>
-      <p id="settings-status"></p>
-      <form class="grid" id="settings-form">
-        <label class="full"
-          ><span
-            >API base URL
-            <span class="hint"
-              >(use as the OpenAI client's base URL / api_base)</span
-            ></span
-          >
+      </header>
+      <form id="settings-form">
+        <div class="card grid">
+        <h2 class="full">API</h2>
+        <label class="full">
+          <span>Base URL <span class="hint">Set this in your OpenAI client.</span></span>
           <div class="copy-row">
             <input type="text" id="api-host-input" class="mono" readonly />
             <button type="button" id="copy-host-btn">Copy</button>
           </div>
         </label>
-        <label class="full"
-          ><span
-            >API key (used for <code>Authorization: Bearer …</code> on /v1/*;
-            blank disables auth on /v1 too)</span
+        <label class="full">
+          <span
+            >API key
+            <span class="hint"
+              >Sent as <code>Authorization: Bearer …</code>. Blank turns off
+              the key check.</span
+            ></span
           >
           <div class="copy-row">
             <input
               type="text"
               name="apiKey"
               class="mono"
-              placeholder="(none — /v1 is open)"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="(none — the API is open)"
             />
             <button type="button" id="copy-key-btn">Copy</button>
             <button type="button" id="regen-key-btn">Regenerate</button>
           </div>
         </label>
-        <label
-          ><span
-            >OpenAI API port <span class="hint">(requires restart)</span></span
-          >
+        <label>
+          <span>API port <span class="hint">Needs a restart.</span></span>
           <input type="number" name="apiPort" min="1" max="65535" required />
         </label>
-        <label
-          ><span>CLI timeout (seconds)</span>
+        <label>
+          <span>CLI timeout <span class="hint">In seconds.</span></span>
           <input type="number" name="cliTimeoutSec" min="1" step="1" required />
         </label>
-        <label class="full"
-          ><span>CLI working directory</span>
+
+        </div>
+
+        <div class="card grid">
+        <h2 class="full">Files and privacy</h2>
+        <label class="full">
+          <span>CLI working directory</span>
           <input type="text" name="cliWorkdir" class="mono" required />
         </label>
-        <label class="full"
-          ><span
-            >Log file path
-            <span class="hint"
-              >(blank = in-memory only, cleared on restart)</span
-            ></span
-          >
-          <input
-            type="text"
-            name="logFilePath"
-            class="mono"
-            placeholder="e.g. ./activity-log.json"
-          />
-        </label>
-        <label class="checkbox-row full">
-          <input type="checkbox" name="logCaptureContent" />
-          Store full prompt/response text in the activity log (off = metadata
-          only: model, status, duration, tokens)
-        </label>
-        <label class="checkbox-row full">
-          <input type="checkbox" name="codexBypassProxyForOpenAI" />
-          Bypass HTTP proxy for OpenAI hosts on codex requests
-          <span class="hint"
-            >(fixes a slow codex first response — a proxy that rejects
-            codex's WebSocket upgrade can add ~20-30s of retries before it
-            falls back to HTTPS; only enable if codex requests are slow AND
-            this network allows direct, non-proxied access to
-            chatgpt.com/openai.com)</span
-          >
-        </label>
-        <label class="checkbox-row full">
-          <input type="checkbox" name="codexUseWarmPool" />
-          Use the warm codex process pool (EXPERIMENTAL)
-          <span class="hint"
-            >(routes codex requests through a long-lived `codex app-server`
-            daemon instead of spawning a fresh process per request — faster,
-            but talks to an undocumented, no-compatibility-guarantee JSON-RPC
-            protocol; leave off unless you've confirmed it works against your
-            installed codex version. Default off.)</span
-          >
-        </label>
-        <label>
+        <label class="full">
           <span
-            >Codex pool size
-            <span class="hint">(only used when the pool above is on)</span></span
-          >
-          <input type="number" name="codexPoolSize" min="1" step="1" />
-        </label>
-        <label class="full"
-          ><span
             >Local file roots for attachments
             <span class="hint"
-              >(one absolute directory per line; requests may attach images/files
-              by local path only under these. Blank = local paths disabled,
-              base64 attachments only. Anyone with the API key can have the
-              model read files here.)</span
+              >One absolute directory per line. Requests can attach files by
+              path only from these, and anyone with the API key can have the
+              model read them. Blank = no local paths.</span
             ></span
           >
           <textarea
@@ -536,8 +848,8 @@
           <span id="replacements-title"
             >Hide text from the CLIs
             <span class="hint"
-              >(any letter case. Replies and tool calls get the original back,
-              so pick a made-up replacement that won't come up by itself.)</span
+              >Any letter case. Replies and tool calls get the original back,
+              so pick a made-up replacement that won't come up by itself.</span
             ></span
           >
           <div id="replacement-rows"></div>
@@ -550,31 +862,92 @@
             <button type="button" class="danger">Remove</button>
           </div>
         </template>
-        <div class="full actions">
+
+        </div>
+
+        <div class="card grid">
+        <h2 class="full">Activity log</h2>
+        <label class="full">
+          <span
+            >Log file path
+            <span class="hint"
+              >Blank = in memory only, cleared on restart.</span
+            ></span
+          >
+          <input
+            type="text"
+            name="logFilePath"
+            class="mono"
+            placeholder="e.g. ./activity-log.json"
+          />
+        </label>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="logCaptureContent" />
+          <span
+            >Store full prompt/response text in the activity log
+            <span class="hint"
+              >Off = only model, status, duration and tokens.</span
+            ></span
+          >
+        </label>
+
+        </div>
+
+        <div class="card grid">
+        <h2 class="full">Codex</h2>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="codexBypassProxyForOpenAI" />
+          <span
+            >Bypass HTTP proxy for OpenAI hosts on codex requests
+            <span class="hint"
+              >Try this if codex takes 20s or more to start behind a proxy. The
+              network must allow direct access to chatgpt.com and
+              openai.com.</span
+            ></span
+          >
+        </label>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="codexUseWarmPool" />
+          <span
+            >Use the warm codex process pool (experimental)
+            <span class="hint"
+              >Faster: reuses long-lived <code>codex app-server</code> daemons
+              instead of starting a process per request. A codex update could
+              break it, so check it works with your installed version.</span
+            ></span
+          >
+        </label>
+        <label>
+          <span
+            >Codex pool size
+            <span class="hint">Maximum number of daemons.</span></span
+          >
+          <input type="number" name="codexPoolSize" min="1" step="1" />
+        </label>
+        </div>
+        <div class="save-bar">
+          <p id="settings-status" role="status"></p>
           <button type="submit" class="primary">Save settings</button>
         </div>
       </form>
-    </div>
+    </section>
 
-    <details class="card">
-      <summary class="card-header">
-        <div><h2>Model routing</h2></div>
-        <span class="chevron" aria-hidden="true">▸</span>
-      </summary>
-      <p id="status"></p>
+    <section id="view-models" hidden>
+      <header class="view-header">
+        <div>
+          <h1>Model routing</h1>
+          <p>The model names clients can request, and what each one runs.</p>
+        </div>
+        <button type="button" class="primary" id="add-model-btn">Add model</button>
+      </header>
+      <div class="card">
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>id</th>
-              <th>provider</th>
-              <th>cliModel</th>
-              <th>extraFlags</th>
-              <th>reasoning effort</th>
-              <th>override?</th>
-              <th>web search</th>
-              <th>client tools</th>
-              <th>description</th>
+              <th>Model</th>
+              <th>Runs</th>
+              <th>Options</th>
               <th></th>
             </tr>
           </thead>
@@ -582,87 +955,21 @@
         </table>
       </div>
 
-      <h3 id="form-title" style="margin-top: 1.25rem">Add model mapping</h3>
-      <form class="grid" id="form">
-        <label class="full"
-          >id
-          <input type="text" name="id" required />
-        </label>
-        <label
-          >provider
-          <select name="provider">
-            <option value="claude">claude</option>
-            <option value="codex">codex</option>
-          </select>
-        </label>
-        <label
-          ><span
-            >cliModel
-            <span class="hint" id="cli-model-hint"></span
-          ></span>
-          <input
-            type="text"
-            name="cliModel"
-            list="cli-model-options"
-            autocomplete="off"
-            required
-          />
-          <datalist id="cli-model-options"></datalist>
-          <span class="hint" id="cli-model-warning"></span>
-        </label>
-        <label class="full"
-          >extraFlags (comma-separated)
-          <input type="text" name="extraFlags" />
-        </label>
-        <label
-          ><span
-            >Default reasoning effort
-            <span class="hint"
-              >(blank = provider default, no extra thinking; options depend on
-              provider)</span
-            ></span
-          >
-          <select name="reasoningEffort"></select>
-        </label>
-        <label class="checkbox-row full"
-          ><input type="checkbox" name="allowReasoningEffortOverride" /> Allow
-          per-request override
-          <span class="hint"
-            >(client's <code>reasoning_effort</code> field)</span
-          >
-        </label>
-        <label class="checkbox-row full"
-          ><input type="checkbox" name="enableWebSearch" /> Enable web search
-          <span class="hint"
-            >(grants the CLI's built-in web search tool — both providers)</span
-          >
-        </label>
-        <label class="checkbox-row full"
-          ><input type="checkbox" name="enableClientTools" /> Enable client
-          tools
-          <span class="hint"
-            >(lets the model call tools the client defines and runs, e.g.
-            opencode — both providers)</span
-          >
-        </label>
-        <label class="full"
-          >description
-          <input type="text" name="description" />
-        </label>
-        <div class="full actions">
-          <button type="submit" class="primary" id="submit-btn">Add</button>
-          <button type="button" id="cancel-btn" style="display: none">
-            Cancel edit
-          </button>
-        </div>
-      </form>
-    </details>
+      </div>
+    </section>
 
+    <section id="view-processes" hidden>
+      <header class="view-header">
+        <div>
+          <h1>Processes</h1>
+          <p>CLI processes kept warm so requests start faster.</p>
+        </div>
+      </header>
     <div class="card">
       <div class="card-header">
         <div>
           <h2>Claude process pool</h2>
-          <p>Live warm-process pool status.</p>
+          <p>Warm <code>claude</code> processes, reused between requests.</p>
         </div>
         <div class="log-controls">
           <label
@@ -678,18 +985,18 @@
           <thead>
             <tr>
               <th>PID</th>
-              <th>cliModel</th>
-              <th>reasoning effort</th>
-              <th>web search</th>
-              <th>client tools</th>
-              <th>status</th>
-              <th>uses remaining</th>
+              <th>CLI model</th>
+              <th>Reasoning</th>
+              <th>Web search</th>
+              <th>Client tools</th>
+              <th>Status</th>
+              <th>Uses left</th>
             </tr>
           </thead>
           <tbody id="pool-rows"></tbody>
         </table>
       </div>
-      <p id="pool-empty" style="display: none">
+      <p id="pool-empty" class="empty" style="display: none">
         No warm claude processes running right now.
       </p>
     </div>
@@ -699,12 +1006,10 @@
         <div>
           <h2>Codex process pool</h2>
           <p>
-            Live warm `codex app-server` daemon status.
+            Warm <code>codex app-server</code> daemons.
             <span id="codex-pool-disabled-note"
-              >Off by default (EXPERIMENTAL) — enable "Use the warm codex
-              process pool" above to use it for every request; until then only
-              requests with client tools run here, and codex spawns a fresh
-              `codex exec` process for the rest.</span
+              >The pool is off, so only requests with client tools run here;
+              others start a fresh <code>codex exec</code> process.</span
             >
           </p>
         </div>
@@ -722,21 +1027,30 @@
           <thead>
             <tr>
               <th>PID</th>
-              <th>in-flight turns</th>
-              <th>turns served</th>
+              <th>Turns in flight</th>
+              <th>Turns served</th>
             </tr>
           </thead>
           <tbody id="codex-pool-rows"></tbody>
         </table>
       </div>
-      <p id="codex-pool-empty" style="display: none">
+      <p id="codex-pool-empty" class="empty" style="display: none">
         No warm codex app-server daemons running right now.
       </p>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div><h2>Recent activity</h2></div>
+    </section>
+
+    <section id="view-activity" hidden>
+      <header class="view-header">
+        <div>
+          <h1>Recent activity</h1>
+          <p>
+            Last 200 requests.
+            <span id="persistence-note"></span>
+            <span id="content-capture-note"></span>
+          </p>
+        </div>
         <div class="log-controls">
           <label
             ><input type="checkbox" id="auto-refresh" checked />
@@ -747,49 +1061,132 @@
             Clear
           </button>
         </div>
-      </div>
-      <p class="notes">
-        Last 200 requests.
-        <span id="persistence-note"></span>
-        <span id="content-capture-note"></span>
-      </p>
+      </header>
+      <div class="card">
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>time</th>
-              <th>model</th>
-              <th>provider</th>
-              <th>stream</th>
-              <th>status</th>
-              <th>duration</th>
-              <th>tokens</th>
-              <th>error</th>
+              <th>Time</th>
+              <th>Model</th>
+              <th>Status</th>
+              <th class="wide-only">Duration</th>
+              <th class="wide-only">Tokens</th>
               <th></th>
             </tr>
           </thead>
           <tbody id="log-rows"></tbody>
         </table>
       </div>
-      <p id="logs-empty" style="display: none">No requests logged yet.</p>
-    </div>
-
-    <footer>cli-wrapper</footer>
-
-    <dialog id="log-dialog">
-      <h3 id="log-dialog-title">Request detail</h3>
-      <div id="log-dialog-meta"></div>
-      <div id="log-dialog-error-block">
-        <h4>Error</h4>
-        <pre id="log-dialog-error"></pre>
+      <p id="logs-empty" class="empty" style="display: none">No requests logged yet.</p>
       </div>
-      <h4>Input (sent to the CLI)</h4>
-      <pre id="log-dialog-input"></pre>
-      <h4>Output</h4>
-      <pre id="log-dialog-output"></pre>
-      <div style="text-align: right; margin-top: 0.9rem">
+    </section>
+    </main>
+
+    <div id="toast" role="alert" hidden></div>
+
+    <dialog id="model-dialog" aria-labelledby="form-title">
+      <div class="panel-header"><h2 id="form-title">Add model</h2></div>
+      <form class="grid" id="form">
+        <label class="full"
+          ><span
+            >Model id
+            <span class="hint"
+              >What clients send as <code>model</code>.</span
+            ></span
+          >
+          <input type="text" name="id" required />
+        </label>
+        <label
+          >Provider
+          <select name="provider">
+            <option value="claude">claude</option>
+            <option value="codex">codex</option>
+          </select>
+        </label>
+        <label
+          ><span
+            >CLI model
+            <span class="hint" id="cli-model-hint"></span
+          ></span>
+          <input
+            type="text"
+            name="cliModel"
+            list="cli-model-options"
+            autocomplete="off"
+            required
+          />
+          <datalist id="cli-model-options"></datalist>
+          <span class="hint" id="cli-model-warning"></span>
+        </label>
+        <label class="full"
+          ><span
+            >Extra CLI flags <span class="hint">Comma-separated.</span></span
+          >
+          <input type="text" name="extraFlags" />
+        </label>
+        <label
+          ><span
+            >Default reasoning effort
+            <span class="hint"
+              >None = the CLI's own default.</span
+            ></span
+          >
+          <select name="reasoningEffort"></select>
+        </label>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="allowReasoningEffortOverride" />
+          <span
+            >Allow per-request override
+            <span class="hint"
+              >Lets a request's <code>reasoning_effort</code> field replace the
+              default above.</span
+            ></span
+          >
+        </label>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="enableWebSearch" />
+          <span
+            >Enable web search
+            <span class="hint">Turns on the CLI's built-in web search.</span></span
+          >
+        </label>
+        <label class="checkbox-row full">
+          <input type="checkbox" name="enableClientTools" />
+          <span
+            >Enable client tools
+            <span class="hint"
+              >Lets the model call tools the client defines and runs, e.g.
+              opencode.</span
+            ></span
+          >
+        </label>
+        <label class="full"
+          >Description
+          <input type="text" name="description" />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="primary" id="submit-btn">Add</button>
+          <button type="button" id="cancel-btn">Cancel</button>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="log-dialog" aria-labelledby="log-dialog-title">
+      <div class="panel-header">
+        <h2 id="log-dialog-title">Request detail</h2>
         <button type="button" id="log-dialog-close">Close</button>
       </div>
+      <div id="log-dialog-meta"></div>
+      <div id="log-dialog-error-block">
+        <h3>Error</h3>
+        <pre id="log-dialog-error"></pre>
+      </div>
+      <h3>Input (sent to the CLI)</h3>
+      <pre id="log-dialog-input"></pre>
+      <h3>Output</h3>
+      <pre id="log-dialog-output"></pre>
     </dialog>
 
     <script>
@@ -833,6 +1230,31 @@
         );
       }
 
+      // --- Views ---
+
+      const navLinks = [...document.querySelectorAll("nav a")];
+
+      function showView() {
+        const active = navLinks.find((a) => a.hash === location.hash) || navLinks[0];
+        for (const a of navLinks) {
+          a.toggleAttribute("aria-current", a === active);
+          if (a === active) a.setAttribute("aria-current", "page");
+          document.getElementById(`view-${a.hash.slice(1)}`).hidden = a !== active;
+        }
+        scrollTo(0, 0);
+      }
+      addEventListener("hashchange", showView);
+      showView();
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (toastEl.hidden = true), 6000);
+      }
+
       // --- Server settings ---
 
       const settingsForm = document.getElementById("settings-form");
@@ -852,9 +1274,14 @@
         apiHostInput.value = `${location.protocol}//${location.hostname}:${apiPort}/v1`;
       }
 
-      function setSettingsStatus(msg, ok) {
+      // kind: "ok", "note", or omitted for an error.
+      function setSettingsStatus(msg, kind) {
         settingsStatusEl.textContent = msg || "";
-        settingsStatusEl.classList.toggle("status-ok", !!ok);
+        settingsStatusEl.className = kind ? `status-${kind}` : "";
+      }
+
+      function markUnsaved() {
+        setSettingsStatus("Unsaved changes", "note");
       }
 
       async function copyToClipboard(text, btn) {
@@ -887,6 +1314,7 @@
         row.querySelector("[data-replace]").value = replace;
         row.querySelector("button").addEventListener("click", () => {
           row.remove();
+          markUnsaved();
           if (!replacementRows.children.length) addReplacementRow();
         });
         replacementRows.append(row);
@@ -929,7 +1357,10 @@
         settingsForm.apiKey.value = Array.from(bytes, (b) =>
           b.toString(16).padStart(2, "0"),
         ).join("");
+        setSettingsStatus("New key generated. Save settings to start using it.", "note");
       });
+
+      settingsForm.addEventListener("input", markUnsaved);
 
       settingsForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -964,7 +1395,7 @@
             body: JSON.stringify(payload),
           });
           fillSettingsForm(updated);
-          setSettingsStatus("Saved.", true);
+          setSettingsStatus("Saved.", "ok");
           refreshMeta();
         } catch (err) {
           setSettingsStatus(err.message);
@@ -981,6 +1412,7 @@
       const submitBtn = document.getElementById("submit-btn");
       const cancelBtn = document.getElementById("cancel-btn");
       const formTitle = document.getElementById("form-title");
+      const modelDialog = document.getElementById("model-dialog");
       let editingId = null;
 
       // Neither CLI accepts all 6 REASONING_EFFORT_VALUES from types/config.ts —
@@ -1070,7 +1502,7 @@
 
       async function populateModelOptions(refresh) {
         const provider = form.provider.value;
-        modelHintEl.textContent = "(loading suggestions…)";
+        modelHintEl.textContent = "Loading suggestions…";
         const r = await loadAvailableModels(provider, refresh);
         // The provider may have been switched while the request was in flight.
         if (form.provider.value !== provider) return;
@@ -1083,10 +1515,10 @@
           })
           .join("");
         modelHintEl.textContent = r.error
-          ? `(couldn't list models: ${r.error} — type one in)`
+          ? `Couldn't list models: ${r.error}. Type one in.`
           : r.source === "static"
-            ? "(known aliases; a full model id also works)"
-            : `(${r.models.length} available on this account; or type one in)`;
+            ? "Pick an alias or type a full model id."
+            : `${r.models.length} available on this account, or type one in.`;
         updateModelWarning();
       }
 
@@ -1114,31 +1546,46 @@
       populateModelOptions();
 
       function setStatus(msg) {
-        statusEl.textContent = msg || "";
+        // The status line is inside the panel, so it's only visible while open.
+        statusEl.textContent = modelDialog.open ? msg || "" : "";
+        if (msg && !modelDialog.open) toast(msg);
+      }
+
+      function modelTags(m) {
+        return [
+          m.reasoningEffort && `effort: ${m.reasoningEffort}`,
+          m.allowReasoningEffortOverride && "effort override",
+          m.enableWebSearch && "web search",
+          m.enableClientTools && "client tools",
+          ...(m.extraFlags || []),
+        ].filter(Boolean);
       }
 
       function renderRows(models) {
+        document.getElementById("model-count").textContent = models.length;
         rowsEl.innerHTML = "";
         for (const m of models) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-      <td class="mono">${escapeHtml(m.id)}</td>
-      <td>${escapeHtml(m.provider)}</td>
-      <td class="mono">${escapeHtml(m.cliModel)}${
-        isUnsupported(m.provider, m.cliModel)
-          ? ` <span title="${escapeHtml(UNSUPPORTED_NOTE)}">⚠️ unsupported?</span>`
-          : ""
-      }</td>
-      <td class="mono">${escapeHtml((m.extraFlags || []).join(", "))}</td>
-      <td class="mono">${escapeHtml(m.reasoningEffort || "")}</td>
-      <td>${m.allowReasoningEffortOverride ? "✓" : ""}</td>
-      <td>${m.enableWebSearch ? "✓" : ""}</td>
-      <td>${m.enableClientTools ? "✓" : ""}</td>
-      <td>${escapeHtml(m.description || "")}</td>
-      <td class="row-actions">
-        <button class="edit" data-edit="${encodeURIComponent(m.id)}">✏️ Edit</button>
-        <button class="danger" data-delete="${encodeURIComponent(m.id)}">🗑️ Delete</button>
+      <td>
+        <div class="mono">${escapeHtml(m.id)}</div>
+        ${m.description ? `<div class="sub">${escapeHtml(m.description)}</div>` : ""}
       </td>
+      <td>
+        <div class="mono cli-model">${escapeHtml(m.cliModel)}</div>
+        <div class="sub">${escapeHtml(m.provider)}${
+          isUnsupported(m.provider, m.cliModel)
+            ? ` · <span title="${escapeHtml(UNSUPPORTED_NOTE)}">⚠️ unsupported?</span>`
+            : ""
+        }</div>
+      </td>
+      <td><div class="tags">${modelTags(m)
+        .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+        .join("")}</div></td>
+      <td><div class="row-actions">
+        <button data-edit="${encodeURIComponent(m.id)}">Edit</button>
+        <button class="danger" data-delete="${encodeURIComponent(m.id)}">Delete</button>
+      </div></td>
     `;
           rowsEl.appendChild(tr);
         }
@@ -1164,8 +1611,8 @@
         populateModelOptions();
         editingId = null;
         submitBtn.textContent = "Add";
-        formTitle.textContent = "Add model mapping";
-        cancelBtn.style.display = "none";
+        formTitle.textContent = "Add model";
+        statusEl.textContent = "";
       }
 
       form.addEventListener("submit", async (e) => {
@@ -1201,14 +1648,19 @@
               body: JSON.stringify(payload),
             });
           }
-          resetForm();
+          modelDialog.close();
           await refresh();
         } catch (err) {
           setStatus(err.message);
         }
       });
 
-      cancelBtn.addEventListener("click", resetForm);
+      document
+        .getElementById("add-model-btn")
+        .addEventListener("click", () => modelDialog.showModal());
+      cancelBtn.addEventListener("click", () => modelDialog.close());
+      // Also fires on Escape.
+      modelDialog.addEventListener("close", resetForm);
 
       rowsEl.addEventListener("click", async (e) => {
         const editId = e.target.getAttribute("data-edit");
@@ -1232,7 +1684,7 @@
           form.description.value = m.description || "";
           submitBtn.textContent = "Save";
           formTitle.textContent = `Edit "${id}"`;
-          cancelBtn.style.display = "inline-block";
+          modelDialog.showModal();
         } else if (deleteId) {
           const id = decodeURIComponent(deleteId);
           if (!confirm(`Delete model mapping "${id}"?`)) return;
@@ -1257,7 +1709,15 @@
       const poolAutoRefreshEl = document.getElementById("pool-auto-refresh");
       const poolRefreshBtn = document.getElementById("pool-refresh-btn");
 
+      const liveProcesses = { claude: 0, codex: 0 };
+      function updateProcessCount(provider, n) {
+        liveProcesses[provider] = n;
+        document.getElementById("process-count").textContent =
+          liveProcesses.claude + liveProcesses.codex;
+      }
+
       function renderPoolStatus(status) {
+        updateProcessCount("claude", status.totalWorkers);
         poolSummaryEl.textContent =
           `${status.totalWorkers} / ${status.maxTotalWorkers} warm processes running` +
           ` · ${status.busyWorkers} busy · ${status.idleWorkers} idle` +
@@ -1266,6 +1726,7 @@
             : "");
         poolRowsEl.innerHTML = "";
         poolEmptyEl.style.display = status.workers.length ? "none" : "block";
+        poolRowsEl.closest(".table-wrap").hidden = !status.workers.length;
         for (const w of status.workers) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
@@ -1330,6 +1791,7 @@
       );
 
       function renderCodexPoolStatus(status) {
+        updateProcessCount("codex", status.totalDaemons);
         codexPoolDisabledNoteEl.style.display = status.enabled
           ? "none"
           : "inline";
@@ -1340,6 +1802,7 @@
         codexPoolEmptyEl.style.display = status.daemons.length
           ? "none"
           : "block";
+        codexPoolRowsEl.closest(".table-wrap").hidden = !status.daemons.length;
         for (const d of status.daemons) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
@@ -1417,18 +1880,20 @@
         cachedLogs = entries;
         logRowsEl.innerHTML = "";
         logsEmptyEl.style.display = entries.length ? "none" : "block";
+        logRowsEl.closest(".table-wrap").hidden = !entries.length;
         for (const e of entries) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-      <td>${escapeHtml(fmtTime(e.timestamp))}</td>
-      <td class="mono">${escapeHtml(e.model)}</td>
-      <td>${escapeHtml(e.provider)}</td>
-      <td>${e.stream ? "yes" : "no"}</td>
+      <td class="nowrap" title="${escapeHtml(new Date(e.timestamp).toLocaleString())}">${escapeHtml(fmtTime(e.timestamp))}</td>
+      <td>
+        <div class="mono">${escapeHtml(e.model)}</div>
+        <div class="sub">${escapeHtml(e.provider)}${e.stream ? " · streaming" : ""}</div>
+        ${e.error ? `<div class="error-line" title="${escapeHtml(e.error)}">${escapeHtml(e.error)}</div>` : ""}
+      </td>
       <td>${badgeFor(e.status)}</td>
-      <td>${escapeHtml(fmtDuration(e.durationMs))}</td>
-      <td class="mono">${escapeHtml(fmtTokens(e.usage))}</td>
-      <td class="error-cell" title="${escapeHtml(e.error || "")}">${escapeHtml(e.error || "")}</td>
-      <td><button data-view="${encodeURIComponent(e.id)}">View</button></td>
+      <td class="nowrap wide-only">${escapeHtml(fmtDuration(e.durationMs))}</td>
+      <td class="mono nowrap wide-only">${escapeHtml(fmtTokens(e.usage))}</td>
+      <td><div class="row-actions"><button data-view="${encodeURIComponent(e.id)}">View</button></div></td>
     `;
           logRowsEl.appendChild(tr);
         }
@@ -1477,7 +1942,7 @@
           const entries = await api("/api/settings/logs");
           renderLogs(entries);
         } catch (err) {
-          setStatus(err.message);
+          toast(err.message);
         }
       }
 
@@ -1489,7 +1954,7 @@
           await api("/api/settings/logs", { method: "DELETE" });
           await refreshLogs();
         } catch (err) {
-          setStatus(err.message);
+          toast(err.message);
         }
       });
 
