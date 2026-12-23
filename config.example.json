@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "settings": {
+    "apiKey": "",
+    "apiPort": 8869,
+    "cliTimeoutMs": 300000,
+    "logCaptureContent": true,
+    "logFilePath": null,
+    "codexBypassProxyForOpenAI": false,
+    "codexUseWarmPool": false,
+    "codexPoolSize": 2,
+    "localFileRoots": [],
+    "textReplacements": []
+  },
+  "models": [
+    {
+      "id": "claude-sonnet-5",
+      "provider": "claude",
+      "cliModel": "sonnet",
+      "description": "Claude Sonnet via the Claude Code CLI"
+    },
+    {
+      "id": "claude-opus-5",
+      "provider": "claude",
+      "cliModel": "claude-opus-5",
+      "reasoningEffort": "high",
+      "allowReasoningEffortOverride": true,
+      "description": "Claude Opus 5 (pinned full model id) via the Claude Code CLI, extended thinking on by default (override with the request's reasoning_effort field)"
+    },
+    {
+      "id": "claude-sonnet-5-websearch",
+      "provider": "claude",
+      "cliModel": "sonnet",
+      "enableWebSearch": true,
+      "description": "Claude Sonnet with the built-in WebSearch tool enabled"
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "provider": "codex",
+      "cliModel": "gpt-5.6-sol",
+      "description": "GPT-5.6-Sol via the Codex CLI"
+    },
+    {
+      "id": "gpt-5.6-sol-websearch",
+      "provider": "codex",
+      "cliModel": "gpt-5.6-sol",
+      "enableWebSearch": true,
+      "description": "GPT-5.6-Sol via the Codex CLI with its built-in web_search tool enabled"
+    }
+  ]
+}

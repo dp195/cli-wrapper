@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+config.json
+.cli-wrapper-workspace/
+activity-log.json
+*.tgz
+.claude/
+data/
+local/
+logs/
+
+# local CA certs for docker builds
+docker/certs/*.crt

@@ -1,0 +1,34 @@
+services:
+  cli-wrapper:
+    build:
+      context: .
+      args:
+        # Bake the CLIs into the image (upgrade = rebuild). Or leave false and use the
+        # run-time INSTALL_* below, or install by hand: see README "Run in Docker".
+        INSTALL_CLAUDE: ${BUILD_INSTALL_CLAUDE:-false}
+        INSTALL_CODEX: ${BUILD_INSTALL_CODEX:-false}
+    image: cli-wrapper
+    container_name: cli-wrapper
+    restart: unless-stopped
+    init: false # the image already runs tini as PID 1
+    ports:
+      - "8869:8869" # OpenAI-compatible API
+      - "127.0.0.1:8868:8868" # settings page: NO auth, keep it on localhost
+    environment:
+      # Install the CLI into the container on first start (it then persists in the volume).
+      INSTALL_CLAUDE: ${INSTALL_CLAUDE:-false}
+      INSTALL_CODEX: ${INSTALL_CODEX:-false}
+      # Optional non-interactive logins (otherwise log in once with `docker exec`, see README):
+      # CLAUDE_CODE_OAUTH_TOKEN: from `claude setup-token`
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      # Behind an HTTP(S) proxy? These pass the host shell's values through.
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-}
+    volumes:
+      # One volume holds the CLI logins (~/.claude, ~/.codex), run-time-installed CLIs and
+      # cli-wrapper's config (~/.cli-wrapper). Nothing from the host's home is mounted.
+      - cli-wrapper-home:/home/node
+
+volumes:
+  cli-wrapper-home:
