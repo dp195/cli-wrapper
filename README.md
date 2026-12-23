@@ -368,18 +368,28 @@ OpenAI's standard `tools` / `tool_calls`. The wrapper never runs them; opencode 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
+  "providers": {
     "cli-wrapper": {
-      "npm": "@ai-sdk/openai-compatible",
-      "options": { "baseURL": "http://localhost:8869/v1", "apiKey": "YOUR_API_KEY" },
+      "name": "CLI Wrapper",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://localhost:8869/v1", "apiKey": "YOUR_API_KEY" },
       "models": {
-        "claude-sonnet-5": { "tool_call": true, "limit": { "context": 200000, "output": 32000 } },
-        "gpt-6-sol": { "tool_call": true, "limit": { "context": 200000, "output": 32000 } }
+        "claude-sonnet-5": {
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 200000, "output": 32000 }
+        },
+        "gpt-6-sol": {
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 200000, "output": 32000 }
+        }
       }
     }
   }
 }
 ```
+
+This is the opencode V2 format (checked with 2.6.7). opencode V1 uses `provider`, `npm`, `options` and
+`tool_call` instead; see its [migration guide](https://opencode.ai/docs/migrate-v1/).
 
 Good to know:
 
