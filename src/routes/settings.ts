@@ -6,6 +6,7 @@ import { clearLogEntries, getLogEntries, getLogPersistPath, isLogPersistenceEnab
 import { getPoolStatus } from "../process/claudePool.js";
 import { getCodexPoolStatus } from "../process/codexAppServer.js";
 import { discoverModels } from "../process/modelDiscovery.js";
+import { getPlanUsage } from "../process/planUsage.js";
 
 // No auth on any route in this file, by design — see the note in app.ts.
 export function settingsRouter(publicDir: string): Router {
@@ -86,6 +87,17 @@ export function settingsRouter(publicDir: string): Router {
       return;
     }
     res.json(await discoverModels(provider, req.query.refresh === "1"));
+  });
+
+  // Plan limits used on the given CLI's login. ?refresh=1 bypasses the
+  // cache. See AGENTS.md's "Plan usage".
+  router.get("/api/settings/usage", async (req, res) => {
+    const provider = req.query.provider;
+    if (provider !== "claude" && provider !== "codex") {
+      res.status(400).json({ error: { message: "provider must be 'claude' or 'codex'", type: "invalid_request" } });
+      return;
+    }
+    res.json(await getPlanUsage(provider, req.query.refresh === "1"));
   });
 
   router.get("/api/settings/logs", (_req, res) => {

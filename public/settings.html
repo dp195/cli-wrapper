@@ -600,6 +600,38 @@
         color: var(--text-dim);
       }
 
+      /* Plan usage */
+      .limit + .limit {
+        margin-top: 1.1rem;
+      }
+      .limit-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-weight: 500;
+      }
+      .limit-head span:last-child {
+        font-variant-numeric: tabular-nums;
+      }
+      .meter {
+        height: 8px;
+        margin: 0.4rem 0;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--text) 10%, transparent);
+        overflow: hidden;
+      }
+      .meter > div {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+      }
+      .meter > .high {
+        background: var(--warn-text);
+      }
+      .meter > .critical {
+        background: var(--danger);
+      }
+
       /* Side panels */
       dialog {
         width: min(560px, 100%);
@@ -808,11 +840,15 @@
         </a>
         <a href="#models">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="19" cy="18" r="2" /><path d="M7 12h3c4 0 3-6 7-6M10 12c4 0 3 6 7 6" /></svg>
-          Model routing <span class="count" id="model-count"></span>
+          <span>Model<span class="wide-only"> routing</span></span> <span class="count" id="model-count"></span>
         </a>
         <a href="#processes">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" /></svg>
           Processes <span class="count" id="process-count"></span>
+        </a>
+        <a href="#usage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5" /></svg>
+          Usage
         </a>
         <a href="#activity">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg>
@@ -1097,6 +1133,39 @@
       </p>
     </div>
 
+    </section>
+
+    <section id="view-usage" hidden>
+      <header class="view-header">
+        <div>
+          <h1>Plan usage</h1>
+          <p>
+            How much of each login's plan limits is used, including use outside
+            this wrapper.
+          </p>
+        </div>
+        <div class="log-controls">
+          <button type="button" id="usage-refresh-btn">Refresh</button>
+        </div>
+      </header>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Claude</h2>
+            <p id="usage-claude-note">Not checked yet.</p>
+          </div>
+        </div>
+        <div id="usage-claude"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Codex</h2>
+            <p id="usage-codex-note">Not checked yet.</p>
+          </div>
+        </div>
+        <div id="usage-codex"></div>
+      </div>
     </section>
 
     <section id="view-activity" hidden>
@@ -1927,6 +1996,85 @@
 
       refreshCodexPoolStatus();
       if (codexPoolAutoRefreshEl.checked) startCodexPoolPolling();
+
+      // --- Plan usage ---
+
+      const usageRefreshBtn = document.getElementById("usage-refresh-btn");
+
+      function fmtReset(ms) {
+        const minutes = Math.max(0, Math.round((ms - Date.now()) / 60_000));
+        const hours = Math.floor(minutes / 60);
+        const left =
+          hours >= 24
+            ? `${Math.floor(hours / 24)}d ${hours % 24}h`
+            : hours
+              ? `${hours}h ${minutes % 60}m`
+              : `${minutes}m`;
+        const at = new Date(ms).toLocaleString([], {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        });
+        return `Resets in ${left} (${at})`;
+      }
+
+      function renderLimit(l) {
+        const used = Math.round(l.usedPercent);
+        const level = used >= 90 ? "critical" : used >= 75 ? "high" : "";
+        const label = escapeHtml(l.label);
+        return `
+      <div class="limit">
+        <div class="limit-head"><span>${label}</span><span>${used}% used</span></div>
+        <div class="meter" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(used, 100)}">
+          <div class="${level}" style="width: ${Math.min(used, 100)}%"></div>
+        </div>
+        <span class="hint">${l.resetsAt ? escapeHtml(fmtReset(l.resetsAt)) : ""}</span>
+      </div>`;
+      }
+
+      async function loadUsage(provider, refresh) {
+        const noteEl = document.getElementById(`usage-${provider}-note`);
+        const bodyEl = document.getElementById(`usage-${provider}`);
+        if (refresh || !bodyEl.innerHTML) noteEl.textContent = "Checking…";
+        try {
+          const usage = await api(
+            `/api/settings/usage?provider=${provider}${refresh ? "&refresh=1" : ""}`,
+          );
+          if (usage.error) throw new Error(usage.error);
+          noteEl.textContent =
+            (usage.plan ? `${usage.plan} plan · ` : "") +
+            `checked at ${fmtTime(usage.checkedAt)}`;
+          bodyEl.innerHTML = usage.limits.length
+            ? usage.limits.map(renderLimit).join("")
+            : '<p class="empty">This login has no plan limits to show.</p>';
+        } catch (err) {
+          noteEl.textContent = "Usage unavailable.";
+          bodyEl.innerHTML = `<p class="empty">${escapeHtml(err.message)}</p>`;
+        }
+      }
+
+      async function refreshUsage(refresh) {
+        usageRefreshBtn.disabled = true;
+        await Promise.all([
+          loadUsage("claude", refresh),
+          loadUsage("codex", refresh),
+        ]);
+        usageRefreshBtn.disabled = false;
+      }
+
+      // A check starts a CLI process, so only while this view is open. The
+      // server caches results for 5 minutes, so most of these are free.
+      function refreshUsageIfOpen() {
+        if (location.hash === "#usage" && !document.hidden && !usageRefreshBtn.disabled)
+          refreshUsage(false);
+      }
+      usageRefreshBtn.addEventListener("click", () => refreshUsage(true));
+      addEventListener("hashchange", refreshUsageIfOpen);
+      document.addEventListener("visibilitychange", refreshUsageIfOpen);
+      setInterval(refreshUsageIfOpen, 60_000);
+      refreshUsageIfOpen();
 
       // --- Recent activity (event/log viewer) ---
 

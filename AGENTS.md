@@ -76,6 +76,8 @@ src/
                      the "Warm codex app-server pool" section below
     modelDiscovery.ts  cliModel dropdown's data: codex's `model/list` via a throwaway
                      `codex app-server`, claude's fixed alias list — see "Model discovery"
+    codexQuery.ts    one question to a throwaway `codex app-server` (used by the above and below)
+    planUsage.ts     plan limits used per CLI login, for the Usage view — see "Plan usage"
     codexProxyBypass.ts codexBypassProxyForOpenAI's NO_PROXY-widening logic, shared by
                      codex.ts's exec path and codexAppServer.ts's daemon spawn
     codexIsolation.ts  config overrides that switch off the operator's ~/.codex plugins/
@@ -730,7 +732,7 @@ The page also warns (never blocks) when a codex mapping's cliModel, or the one b
 isn't in the list, and re-fetches it with `refresh=1` every 10 minutes while open. claude
 ids are never flagged, since its list is only aliases.
 
-- **codex**: asks the installed CLI, so the list is the logged-in account's real one (gotcha
+- **codex**: asks the installed CLI (`process/codexQuery.ts`), so the list is the logged-in account's real one (gotcha
   #4). Spawns its own short-lived `codex app-server` (isolation args + proxy bypass, like the
   pool's daemons), does the handshake, calls `model/list` with `includeHidden: true`, kills
   it. Deliberately not the warm pool's daemon: the pool is opt-in. Hidden models are listed
@@ -741,6 +743,23 @@ ids are never flagged, since its list is only aliases.
 - On failure the response has `error` and an empty `models`; the UI says so and leaves the
   input usable.
 - The response also carries each model's `supportedReasoningEfforts`; the UI doesn't use it yet.
+
+## Plan usage (`process/planUsage.ts`)
+
+`GET /api/settings/usage?provider=claude|codex[&refresh=1]` feeds the settings page's Usage
+view: percent used and reset time per plan limit. The numbers cover the whole login, not just
+this wrapper's requests. Each check runs a throwaway CLI process and calls no model (1-2s).
+
+- **claude** (verified live on 2.1.357): a `control_request` with `subtype: "get_usage"` on
+  stream-json stdin. Not in `--help`, so a release may change it. `-p "/usage"` also works but
+  returns prose. Only the 5-hour, weekly, weekly Opus and weekly Sonnet windows are read; if
+  claude says limits exist but none are recognized, that's reported as an error.
+- **codex** (verified live on 0.174.0): `account/rateLimits/read` on the app-server. Its reply
+  also has account and reset-credit ids, which stay out of our response because this route has
+  no auth. `account/usage/read` (tokens per day) exists too; not used.
+- Successes are cached 5 minutes, failures never; concurrent callers share one process. The page
+  only asks while the Usage view is open.
+- Checked only with subscription logins. API-key logins should show "no plan limits" or an error.
 
 ## Reasoning effort control and content (`ModelMapping.reasoningEffort`/`allowReasoningEffortOverride`)
 

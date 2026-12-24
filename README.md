@@ -415,6 +415,9 @@ Besides the settings and model routing forms, `http://localhost:8868/settings` s
   `GET /api/settings/codex-pool-status`) — each `codex app-server` daemon's PID, in-flight
   turns and turns served. With the pool off, codex runs a fresh process per request, so
   there's nothing to show.
+- **Plan usage** (`GET /api/settings/usage?provider=claude|codex`) — how much of each CLI
+  login's 5-hour and weekly limits is used, and when they reset. Covers everything done on that
+  login, not just requests through the wrapper. Cached for 5 minutes; **Refresh** checks again.
 - **Recent activity** (refreshes every 4s, `GET`/`DELETE /api/settings/logs`) — the last
   200 requests: model, provider, streaming, status, duration, token usage, errors. **View**
   on a row shows the full prompt and response (if content capture is on). In memory only
