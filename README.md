@@ -30,7 +30,7 @@ npm install -g https://github.com/dp195/cli-wrapper/releases/latest/download/cli
 
 This always installs the newest release. To pin a specific version instead, use its file
 from the [Releases page](https://github.com/dp195/cli-wrapper/releases), e.g.
-`.../releases/download/v0.2.2/cli-wrapper-0.2.2.tgz`.
+`.../releases/download/v0.2.3/cli-wrapper-0.2.3.tgz`.
 
 ### 3. Run it
 
